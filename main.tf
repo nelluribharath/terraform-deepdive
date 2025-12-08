@@ -14,9 +14,9 @@ module "ec2" {
 
 
 resource "aws_security_group" "sg" {
-  for_each    = {
-    ssh  = 22
-    http = 80
+  for_each = {
+    ssh   = 22
+    http  = 80
     https = 443
   }
 
