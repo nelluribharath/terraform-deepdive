@@ -12,17 +12,17 @@ module "ec2" {
   instance_count = 2
 }
 
+
 resource "aws_security_group" "sg" {
-  for_each = {
-    ssh   = 22
-    http  = 80
+  for_each    = {
+    ssh  = 22
+    http = 80
     https = 443
   }
 
-  name        = "sg-${each.key}"
+  name        = "allow-${each.key}"
   description = "Allow port ${each.value}"
-
-  vpc_id = module.vpc.vpc_id
+  vpc_id      = module.vpc.vpc_id
 
   ingress {
     from_port   = each.value
