@@ -5,7 +5,7 @@ module "vpc" {
 }
 
 module "ec2" {
-  source = "./modules/ec2"
+  source         = "./modules/ec2"
   instance_name  = "demo-ec2-${terraform.workspace}"
   instance_type  = "t2.micro"
   subnet_id      = module.vpc.default_subnet_id
@@ -14,8 +14,8 @@ module "ec2" {
 
 resource "aws_security_group" "sg" {
   for_each = {
-    ssh = 22
-    http = 80
+    ssh   = 22
+    http  = 80
     https = 443
   }
 

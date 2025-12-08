@@ -1,5 +1,5 @@
 variable "instance_type" {
-  type = string
+  type    = string
   default = "t2.micro"
 }
 
@@ -12,6 +12,6 @@ variable "instance_name" {
 }
 
 variable "instance_count" {
-  type = number
+  type    = number
   default = 1
 }
