@@ -5,6 +5,10 @@ on:
     branches: ["main"]
   pull_request:
 
+permissions:         # <-- ADD THIS HERE
+  id-token: write    # required for OIDC
+  contents: read     # required to read the repo contents
+
 jobs:
   terraform:
     name: Terraform Plan and Apply
